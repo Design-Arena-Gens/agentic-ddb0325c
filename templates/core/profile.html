@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Profile - Peer Learning{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h2 class="h4">{{ user.username }}</h2>
+                <p class="text-muted mb-2">{{ user.email|default:"No email on file" }}</p>
+                <div class="badge bg-primary fs-6">Score: {{ leaderboard_entry.score }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header fw-semibold">Study Groups</div>
+            <ul class="list-group list-group-flush">
+                {% for membership in memberships %}
+                <li class="list-group-item">{{ membership.group.name }}</li>
+                {% empty %}
+                <li class="list-group-item text-muted">You have not joined any groups yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header fw-semibold">Uploaded Materials</div>
+            <ul class="list-group list-group-flush">
+                {% for material in materials %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>{{ material.title }}</span>
+                    <span class="text-muted small">{{ material.uploaded_at|date:"M j, Y" }}</span>
+                </li>
+                {% empty %}
+                <li class="list-group-item text-muted">No uploads yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

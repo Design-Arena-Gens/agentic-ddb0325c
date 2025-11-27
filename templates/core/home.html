@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Peer Learning{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <a class="dashboard-card" href="{% url 'study_materials' %}">
+            <span>Study Materials</span>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a class="dashboard-card" href="{% url 'study_groups' %}">
+            <span>Study Groups</span>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a class="dashboard-card" href="{% url 'leaderboard' %}">
+            <span>Leaderboard</span>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a class="dashboard-card" href="{% url 'study_materials' %}#upload">
+            <span>Add / Upload Content</span>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a class="dashboard-card" href="{% url 'study_materials' %}#uploaders">
+            <span>Who Uploaded Content</span>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a class="dashboard-card" href="{% url 'leaderboard' %}">
+            <span>Suggested Top Accounts</span>
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span class="fw-semibold">Recent Study Materials</span>
+                <a href="{% url 'study_materials' %}" class="btn btn-sm btn-outline-primary">View all</a>
+            </div>
+            <ul class="list-group list-group-flush">
+                {% for item in recent_materials %}
+                <li class="list-group-item">
+                    <div class="fw-semibold">{{ item.title }}</div>
+                    <div class="text-muted small">Uploaded by {{ item.uploader.username }} on {{ item.uploaded_at|date:"M j, Y" }}</div>
+                </li>
+                {% empty %}
+                <li class="list-group-item text-muted">No materials uploaded yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100" id="uploaders">
+            <div class="card-header">
+                <span class="fw-semibold">Content Uploaders</span>
+            </div>
+            <ul class="list-group list-group-flush">
+                {% for uploader in uploaders %}
+                <li class="list-group-item">{{ uploader.uploader__username }}</li>
+                {% empty %}
+                <li class="list-group-item text-muted">Uploaders will appear here after contributions.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-2">
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header">
+                <span class="fw-semibold">Your Study Groups</span>
+            </div>
+            <ul class="list-group list-group-flush">
+                {% for group in user_groups %}
+                <li class="list-group-item">
+                    <div class="fw-semibold">{{ group.name }}</div>
+                    <div class="text-muted small">Members: {{ group.memberships.count }}</div>
+                </li>
+                {% empty %}
+                <li class="list-group-item text-muted">Join or create a study group to get started.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header">
+                <span class="fw-semibold">Suggested Top Accounts</span>
+            </div>
+            <ul class="list-group list-group-flush">
+                {% for entry in top_accounts %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>{{ entry.user.username }}</span>
+                    <span class="badge bg-primary rounded-pill">{{ entry.score }}</span>
+                </li>
+                {% empty %}
+                <li class="list-group-item text-muted">Leaderboard will populate as users participate.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
